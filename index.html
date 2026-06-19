@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imóveis Leste | Locações Diretas na Zona Leste de São Paulo</title>
+  <meta name="description" content="Aluguel de casas e apartamentos na Zona Leste de São Paulo direto com o proprietário. Sem taxas de imobiliária, negociação rápida e segura, baseada na Lei do Inquilinato.">
+
+  <!-- Open Graph: controla como o link aparece quando compartilhado no WhatsApp/redes sociais.
+       Troque "assets/og-image.jpg" por uma foto real de algum imóvel (1200x630px) quando tiver. -->
+  <meta property="og:title" content="Imóveis Leste | Locações Diretas">
+  <meta property="og:description" content="Aluguel de casas e apartamentos na Zona Leste de São Paulo, direto com o proprietário.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Ícone da aba do navegador: um pequeno ícone de "casa" desenhado em SVG, sem precisar de arquivo .ico -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23123A63' d='M12 2 2 10h2v10h6v-6h4v6h6V10h2z'/%3E%3C/svg%3E">
+
+  <!-- Fonte Inter (sem serifa, alta legibilidade). Caso prefira não depender do Google Fonts
+       por privacidade/performance, basta remover as 3 linhas abaixo: o CSS já tem uma pilha
+       de fontes do sistema como alternativa (fallback) e o site continua com boa aparência. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Link de acessibilidade: permite pular o menu e ir direto ao conteúdo usando o teclado -->
+  <a href="#imoveis" class="link-pular">Ir direto para os imóveis</a>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="cabecalho" id="topo">
+    <div class="container cabecalho-conteudo">
+      <a href="#topo" class="marca">
+        <span class="marca-nome">Imóveis Leste</span>
+        <span class="marca-slogan">Locações Diretas</span>
+      </a>
+
+      <button id="botao-menu" class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
+        <span class="botao-menu-linha"></span>
+        <span class="botao-menu-linha"></span>
+        <span class="botao-menu-linha"></span>
+      </button>
+
+      <nav id="menu-principal" class="menu-principal">
+        <ul>
+          <li><a href="#imoveis">Imóveis</a></li>
+          <li><a href="#vantagens">Vantagens</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <!-- O href real do WhatsApp é definido pelo script.js a partir da constante WHATSAPP_NUMERO -->
+        <a href="#" id="link-whatsapp-header" class="btn btn-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <!-- Decoração puramente visual (skyline + trilho), sem nenhum significado para leitores de tela -->
+      <div class="hero-decoracao" aria-hidden="true">
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none" width="100%" height="100%">
+          <rect x="20" y="130" width="55" height="90" fill="rgba(255,255,255,0.05)"/>
+          <rect x="90" y="90" width="45" height="130" fill="rgba(255,255,255,0.07)"/>
+          <rect x="150" y="150" width="65" height="70" fill="rgba(255,255,255,0.04)"/>
+          <rect x="230" y="70" width="50" height="150" fill="rgba(255,255,255,0.06)"/>
+          <rect x="300" y="120" width="60" height="100" fill="rgba(255,255,255,0.05)"/>
+          <rect x="400" y="100" width="48" height="120" fill="rgba(255,255,255,0.07)"/>
+          <rect x="470" y="145" width="70" height="75" fill="rgba(255,255,255,0.04)"/>
+          <rect x="560" y="80" width="52" height="140" fill="rgba(255,255,255,0.06)"/>
+          <rect x="630" y="135" width="58" height="85" fill="rgba(255,255,255,0.05)"/>
+          <rect x="710" y="95" width="46" height="125" fill="rgba(255,255,255,0.07)"/>
+          <rect x="780" y="150" width="66" height="70" fill="rgba(255,255,255,0.04)"/>
+          <rect x="870" y="75" width="50" height="145" fill="rgba(255,255,255,0.06)"/>
+          <rect x="940" y="125" width="60" height="95" fill="rgba(255,255,255,0.05)"/>
+          <rect x="1020" y="105" width="48" height="115" fill="rgba(255,255,255,0.07)"/>
+          <rect x="1090" y="140" width="64" height="80" fill="rgba(255,255,255,0.04)"/>
+          <!-- Trilho: referência direta aos trens/metrô da Zona Leste -->
+          <line x1="0" y1="208" x2="1200" y2="208" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="16 12"/>
+        </svg>
+      </div>
+
+      <div class="container hero-conteudo">
+        <h1>Seu novo lar na Zona Leste, direto com o proprietário.</h1>
+        <p class="hero-subtitulo">Sem taxas de imobiliária, sem intermediários. Negociação rápida, segura e transparente.</p>
+
+        <!-- Selos de confiança rápidos. A contagem de imóveis é preenchida pelo script.js
+             a partir do array `imoveis` (nunca fica desatualizada). -->
+        <ul class="hero-selos">
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-7.58 7-12a7 7 0 1 0-14 0c0 4.42 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span><strong id="contagem-imoveis-selo">5</strong> imóveis na Zona Leste</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></svg>
+            <span>Baseado na Lei 8.245/91</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+            <span>Resposta rápida pelo WhatsApp</span>
+          </li>
+        </ul>
+
+        <form id="form-filtro" class="form-filtro" aria-label="Buscar imóveis">
+          <div class="campo-filtro">
+            <label for="filtro-tipo">Tipo de imóvel</label>
+            <select id="filtro-tipo" name="tipo">
+              <option value="todos">Todos os tipos</option>
+              <option value="casa">Casa</option>
+              <option value="apartamento">Apartamento</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtro-bairro">Bairro</label>
+            <!-- As opções de bairro são preenchidas automaticamente pelo script.js,
+                 com base nos imóveis cadastrados (evita ficar editando em dois lugares) -->
+            <select id="filtro-bairro" name="bairro">
+              <option value="todos">Todos os bairros</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtro-preco">Faixa de preço</label>
+            <select id="filtro-preco" name="preco">
+              <option value="todos">Qualquer valor</option>
+              <option value="0-1500">Até R$ 1.500</option>
+              <option value="1500-2500">R$ 1.500 a R$ 2.500</option>
+              <option value="2500-4000">R$ 2.500 a R$ 4.000</option>
+              <option value="4000-999999">Acima de R$ 4.000</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primario">Buscar imóveis</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== VITRINE DE IMÓVEIS ===================== -->
+    <section id="imoveis" class="secao secao-imoveis">
+      <div class="container">
+        <h2>Imóveis Disponíveis na Zona Leste</h2>
+        <p class="subtitulo-secao">Catálogo atualizado diretamente pelos proprietários, sem intermediários.</p>
+
+        <!-- Aviso especial exibido somente quando a página é aberta via QR Code (ex.: ?imovel=casa-01).
+             Controlado inteiramente pelo script.js (ver função aplicarFiltroPorQueryParam). -->
+        <div id="aviso-qrcode" class="aviso-qrcode" hidden>
+          <span class="aviso-qrcode-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M4 17v2a1 1 0 0 0 1 1h2M20 7V5a1 1 0 0 0-1-1h-2M20 17v2a1 1 0 0 1-1 1h-2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          </span>
+          <div class="aviso-qrcode-textos">
+            <strong id="aviso-qrcode-titulo">Você escaneou o QR Code deste imóvel</strong>
+            <p id="aviso-qrcode-texto"></p>
+          </div>
+          <button id="botao-ver-outros" type="button" class="btn btn-secundario">Ver outros imóveis da região</button>
+        </div>
+
+        <p id="mensagem-vazia" class="mensagem-vazia" hidden>Nenhum imóvel encontrado com esses filtros. Tente ampliar sua busca.</p>
+
+        <!-- IMPORTANTE PARA QUEM FOR CADASTRAR IMÓVEIS:
+             Os cards abaixo são gerados automaticamente pelo script.js a partir do array `imoveis`
+             que está no topo do arquivo. Para adicionar/editar um imóvel, edite aquele array —
+             não é necessário tocar neste HTML. Veja os comentários em script.js para o passo a passo. -->
+        <div id="grid-imoveis" class="grid-imoveis"></div>
+
+        <noscript>
+          <p style="text-align:center; padding:2rem;">Para visualizar o catálogo de imóveis, por favor habilite o JavaScript no seu navegador.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===================== VANTAGENS ===================== -->
+    <section id="vantagens" class="secao secao-vantagens">
+      <div class="container">
+        <h2>Vantagens da Locação Direta</h2>
+        <div class="grid-vantagens">
+
+          <div class="card-vantagem">
+            <span class="icone-vantagem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M20.6 13.4 13 21l-9-9V4a1 1 0 0 1 1-1h8l9 9a2 2 0 0 1 .6 1.4Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+            </span>
+            <h3>Sem Taxas de Administração</h3>
+            <p>Negociando direto com o proprietário, você economiza a taxa de administração mensal que a imobiliária cobraria — o valor fica no seu bolso.</p>
+          </div>
+
+          <div class="card-vantagem">
+            <span class="icone-vantagem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-1.1 4.2L21 20l-4.3-1.1a8.5 8.5 0 1 1 4.3-7.4Z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="2.4"/></svg>
+            </span>
+            <h3>Contato Humano e Ágil</h3>
+            <p>Você fala direto com quem decide. Sem centrais de atendimento, sem robôs, sem espera — respostas rápidas pelo WhatsApp.</p>
+          </div>
+
+          <div class="card-vantagem">
+            <span class="icone-vantagem" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </span>
+            <h3>Processo Descomplicado</h3>
+            <p>Análise de garantias padrão (como caução) feita de forma rápida e objetiva, sem burocracia desnecessária.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section id="como-funciona" class="secao secao-como-funciona">
+      <div class="container">
+        <h2>Como Funciona</h2>
+        <div class="grid-passos">
+
+          <div class="card-passo">
+            <span class="numero-passo">1</span>
+            <h3>Escolha seu imóvel</h3>
+            <p>Navegue pelo catálogo e encontre a casa ou apartamento ideal para você na Zona Leste.</p>
+          </div>
+
+          <div class="card-passo">
+            <span class="numero-passo">2</span>
+            <h3>Agende uma visita</h3>
+            <p>Fale direto com a gente pelo WhatsApp e combine o melhor horário para visitar o imóvel.</p>
+          </div>
+
+          <div class="card-passo">
+            <span class="numero-passo">3</span>
+            <h3>Envie a documentação</h3>
+            <p>Encaminhe os documentos básicos para uma análise de garantia rápida e sem complicação.</p>
+          </div>
+
+          <div class="card-passo">
+            <span class="numero-passo">4</span>
+            <h3>Assine e retire as chaves</h3>
+            <p>Assine o contrato padrão, alinhado à Lei do Inquilinato, e receba as chaves do seu novo lar.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ / CONTATO ===================== -->
+  <footer id="contato" class="rodape">
+    <div class="container rodape-grid">
+
+      <div class="rodape-coluna">
+        <h2>Não encontrou o imóvel ideal?</h2>
+        <p>Deixe seus dados que avisamos quando surgir uma opção compatível com o que você procura.</p>
+
+        <form id="form-contato" class="form-contato" novalidate>
+          <label for="contato-nome">Nome</label>
+          <input id="contato-nome" name="nome" type="text" required>
+
+          <label for="contato-telefone">Telefone / WhatsApp</label>
+          <input id="contato-telefone" name="telefone" type="tel" required>
+
+          <label for="contato-mensagem">O que você procura?</label>
+          <textarea id="contato-mensagem" name="mensagem" rows="3" placeholder="Ex.: Apartamento de 2 quartos perto do metrô Tatuapé, até R$ 2.000"></textarea>
+
+          <button type="submit" class="btn btn-primario">Enviar interesse pelo WhatsApp</button>
+          <p id="contato-status" class="contato-status" role="status" hidden></p>
+        </form>
+      </div>
+
+      <div class="rodape-coluna">
+        <h3>Imóveis Leste</h3>
+        <p>Locações diretas com o proprietário na Zona Leste de São Paulo.</p>
+        <ul class="rodape-links">
+          <li><a href="#imoveis">Imóveis disponíveis</a></li>
+          <li><a href="#vantagens">Vantagens</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="rodape-base">
+      <p>&copy; <span id="ano-atual"></span> Imóveis Leste — Locações Diretas. Todos os direitos reservados.</p>
+      <p class="rodape-legal">Locações diretas baseadas na Lei do Inquilinato (Lei nº 8.245/91).</p>
+    </div>
+  </footer>
+
+  <!-- Barra fixa de CTA, exibida apenas no celular e apenas quando a página é aberta
+       via QR Code (?imovel=ID). Garante que o botão de visita fique sempre visível,
+       sem o visitante precisar rolar a tela para encontrá-lo. Controlada pelo script.js. -->
+  <div id="barra-cta-fixa" class="barra-cta-fixa" hidden>
+    <div class="barra-cta-texto">
+      <strong id="barra-cta-titulo"></strong>
+      <span id="barra-cta-preco"></span>
+    </div>
+    <a id="barra-cta-botao" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener">Quero Visitar</a>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

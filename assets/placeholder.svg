@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Foto do imóvel em breve">
+  <rect width="1200" height="800" fill="#EDF1F5"/>
+  <g fill="#9AA7B8">
+    <path d="M600 230 L860 420 L820 420 L820 620 L680 620 L680 480 L520 480 L520 620 L380 620 L380 420 L340 420 Z"/>
+  </g>
+  <text x="600" y="690" font-family="Arial, sans-serif" font-size="34" fill="#5B6B81" text-anchor="middle">Foto em breve</text>
+</svg>

@@ -1,0 +1,1005 @@
+/* ========================================================================
+   IMÓVEIS LESTE — FOLHA DE ESTILOS
+   Organização do arquivo (use Ctrl/Cmd+F para navegar pelas seções):
+   1. Reset e variáveis globais
+   2. Tipografia e utilitários
+   3. Cabeçalho e menu
+   4. Hero e filtro de busca
+   5. Vitrine de imóveis (grid + cards + carrossel)
+   6. Vantagens
+   7. Como funciona
+   8. Rodapé / contato
+   9. Media queries (telas maiores que celular)
+   ========================================================================= */
+
+/* ---------- 1. RESET E VARIÁVEIS GLOBAIS ---------- */
+:root {
+  /* Paleta principal: azul-marinho profundo (confiança/seriedade) + fundos claros */
+  --azul-marinho: #0F2C4C;
+  --azul-marinho-escuro: #0A1F38;
+  --azul-marinho-claro: #2C5282;
+  --verde-disponivel: #1E7B45;
+  --verde-disponivel-fundo: #E5F4EA;
+  --laranja-reservado: #B5530A;
+  --laranja-reservado-fundo: #FBEADB;
+  --branco: #FFFFFF;
+  --cinza-fundo: #F5F7FA;
+  --cinza-borda: #E1E6EC;
+  --cinza-claro: #EDF1F5;
+  --texto-principal: #1A2433;
+  --texto-secundario: #5B6B81;
+  --sombra-card: 0 2px 10px rgba(15, 44, 76, 0.08);
+  --sombra-card-hover: 0 8px 24px rgba(15, 44, 76, 0.14);
+  --raio-borda: 12px;
+  --fonte-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Garante que o atributo HTML "hidden" sempre vença, mesmo quando uma classe
+   no mesmo elemento define "display" (ex.: .aviso-qrcode usa display: flex). */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px; /* compensa a altura do cabeçalho fixo ao usar âncoras (#imoveis, #contato...) */
+}
+
+/* Respeita usuários que configuraram redução de movimento no sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--fonte-base);
+  color: var(--texto-principal);
+  background: var(--branco);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.secao {
+  padding: 3.5rem 0;
+}
+
+.secao > .container > h2 {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--azul-marinho);
+}
+
+.subtitulo-secao {
+  text-align: center;
+  color: var(--texto-secundario);
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Link de "pular para o conteúdo": invisível até receber foco do teclado (acessibilidade) */
+.link-pular {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  padding: 0.75rem 1rem;
+  z-index: 200;
+}
+
+.link-pular:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul-marinho-claro);
+  outline-offset: 2px;
+}
+
+/* ---------- BOTÕES (reutilizados em várias seções) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primario {
+  background: var(--azul-marinho);
+  color: var(--branco);
+}
+
+.btn-primario:hover {
+  background: var(--azul-marinho-escuro);
+}
+
+.btn-secundario {
+  background: var(--branco);
+  color: var(--azul-marinho);
+  border: 1.5px solid var(--azul-marinho);
+}
+
+.btn-secundario:hover {
+  background: var(--cinza-claro);
+}
+
+.btn-whatsapp {
+  background: #1E7B45;
+  color: var(--branco);
+}
+
+.btn-whatsapp:hover {
+  background: #176236;
+}
+
+.btn-bloco {
+  width: 100%;
+}
+
+/* ---------- 3. CABEÇALHO E MENU ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--branco);
+  border-bottom: 1px solid var(--cinza-borda);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.marca-nome {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--azul-marinho);
+}
+
+.marca-slogan {
+  font-size: 0.7rem;
+  color: var(--texto-secundario);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.botao-menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+}
+
+.botao-menu-linha {
+  width: 100%;
+  height: 2.5px;
+  background: var(--azul-marinho);
+  border-radius: 2px;
+}
+
+.menu-principal {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  background: var(--branco);
+  border-bottom: 1px solid var(--cinza-borda);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  padding: 1.25rem;
+  transform: translateY(-12px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.menu-principal.menu-aberto {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.menu-principal ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.menu-principal ul a {
+  display: block;
+  padding: 0.5rem 0;
+}
+
+/* ---------- 4. HERO E FILTRO DE BUSCA ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--azul-marinho) 0%, var(--azul-marinho-escuro) 100%);
+  color: var(--branco);
+  padding: 3rem 0 4.5rem;
+  text-align: center;
+}
+
+/* Skyline + trilho decorativos, sutis, encostados na base do hero */
+.hero-decoracao {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  pointer-events: none;
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.25;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.hero-subtitulo {
+  margin: 1rem auto 0;
+  max-width: 560px;
+  color: #C9D6E6;
+  font-size: 1rem;
+}
+
+.hero-selos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.hero-selos li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.78rem;
+  color: #C9D6E6;
+}
+
+.hero-selos svg {
+  flex-shrink: 0;
+  color: var(--branco);
+}
+
+.hero-selos strong {
+  color: var(--branco);
+}
+
+.form-filtro {
+  background: var(--branco);
+  border-radius: var(--raio-borda);
+  margin-top: 2rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--sombra-card-hover);
+  text-align: left;
+}
+
+.campo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo-filtro label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-secundario);
+}
+
+.campo-filtro select {
+  padding: 0.7rem 0.75rem;
+  border: 1.5px solid var(--cinza-borda);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: var(--texto-principal);
+  background: var(--branco);
+}
+
+/* ---------- 5. VITRINE DE IMÓVEIS ---------- */
+.secao-imoveis {
+  background: var(--cinza-fundo);
+}
+
+.aviso-qrcode {
+  background: linear-gradient(135deg, #EAF1FB 0%, var(--branco) 70%);
+  border: 1.5px solid var(--azul-marinho-claro);
+  border-radius: var(--raio-borda);
+  padding: 1.25rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.aviso-qrcode-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  flex-shrink: 0;
+}
+
+.aviso-qrcode-textos strong {
+  display: block;
+  color: var(--azul-marinho);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.aviso-qrcode-textos p {
+  color: var(--texto-secundario);
+  font-size: 0.88rem;
+}
+
+.mensagem-vazia {
+  text-align: center;
+  color: var(--texto-secundario);
+  padding: 2rem 0;
+}
+
+.grid-imoveis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.card-imovel {
+  background: var(--branco);
+  border-radius: var(--raio-borda);
+  overflow: hidden;
+  box-shadow: var(--sombra-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-imovel:hover {
+  box-shadow: var(--sombra-card-hover);
+  transform: translateY(-2px);
+}
+
+/* Efeito de entrada suave ao rolar a página até o card (ver script.js, IntersectionObserver).
+   Cada card recebe um pequeno delay individual (transition-delay) para um efeito em cascata. */
+.card-revelar {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.card-revelar-visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Destaque visual para o card aberto via QR Code (?imovel=ID) */
+.card-imovel.card-destaque {
+  outline: 2.5px solid var(--azul-marinho-claro);
+  outline-offset: 3px;
+  animation: entrada-destaque 0.5s ease;
+}
+
+.card-destaque .carrossel-fotos {
+  aspect-ratio: 4 / 3;
+}
+
+/* Selo "Direto da placa" só aparece no imóvel acessado via QR Code, via CSS puro (sem precisar de mais markup no JS) */
+.card-destaque .carrossel::after {
+  content: 'Direto da placa';
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+
+/* Chama a atenção para o botão de visita logo na chegada, sem ficar pulsando para sempre */
+.card-destaque .btn-whatsapp {
+  animation: pulso-cta 1.6s ease-out 2;
+}
+
+@keyframes entrada-destaque {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulso-cta {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30, 123, 69, 0.45); }
+  50% { box-shadow: 0 0 0 9px rgba(30, 123, 69, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-destaque,
+  .card-destaque .btn-whatsapp {
+    animation: none;
+  }
+}
+
+/* --- Carrossel de fotos --- */
+.carrossel {
+  position: relative;
+}
+
+.carrossel-fotos {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--cinza-claro);
+}
+
+.carrossel-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.carrossel-foto-ativa {
+  opacity: 1;
+}
+
+.carrossel-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(15, 44, 76, 0.55);
+  color: var(--branco);
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carrossel-seta-anterior {
+  left: 0.6rem;
+}
+
+.carrossel-seta-proxima {
+  right: 0.6rem;
+}
+
+.carrossel-indicadores {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.carrossel-indicador {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  border: none;
+  padding: 0;
+}
+
+.carrossel-indicador-ativo {
+  background: var(--branco);
+}
+
+.tag-status {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.tag-disponivel {
+  background: var(--verde-disponivel-fundo);
+  color: var(--verde-disponivel);
+}
+
+.tag-reservado {
+  background: var(--laranja-reservado-fundo);
+  color: var(--laranja-reservado);
+}
+
+/* --- Conteúdo textual do card --- */
+.card-conteudo {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-titulo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--azul-marinho);
+}
+
+.card-localizacao {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+}
+
+.card-localizacao svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--azul-marinho-claro);
+}
+
+.card-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.85rem;
+  color: var(--texto-principal);
+  border-top: 1px solid var(--cinza-borda);
+  border-bottom: 1px solid var(--cinza-borda);
+  padding: 0.75rem 0;
+}
+
+.card-ficha li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.card-ficha svg {
+  color: var(--azul-marinho-claro);
+}
+
+.card-descricao {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.card-preco {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-preco-total {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--azul-marinho);
+}
+
+.card-preco-total small {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--texto-secundario);
+}
+
+.card-preco-detalhe {
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+}
+
+/* ---------- 6. VANTAGENS ---------- */
+.grid-vantagens {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card-vantagem {
+  background: var(--cinza-fundo);
+  border-radius: var(--raio-borda);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.icone-vantagem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--azul-marinho);
+  margin-bottom: 1rem;
+  box-shadow: var(--sombra-card);
+}
+
+.card-vantagem h3 {
+  color: var(--azul-marinho);
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-vantagem p {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+/* ---------- 7. COMO FUNCIONA ---------- */
+.secao-como-funciona {
+  background: var(--cinza-fundo);
+}
+
+.grid-passos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.card-passo {
+  text-align: center;
+}
+
+.numero-passo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+.card-passo h3 {
+  color: var(--azul-marinho);
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-passo p {
+  color: var(--texto-secundario);
+  font-size: 0.88rem;
+}
+
+/* ---------- 8. RODAPÉ / CONTATO ---------- */
+.rodape {
+  background: var(--azul-marinho-escuro);
+  color: #C9D6E6;
+  padding: 3rem 0 1.5rem;
+}
+
+.rodape-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.rodape h2,
+.rodape h3 {
+  color: var(--branco);
+  margin-bottom: 0.75rem;
+}
+
+.form-contato {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.form-contato label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.form-contato input,
+.form-contato textarea {
+  padding: 0.7rem 0.75rem;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--branco);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.form-contato input::placeholder,
+.form-contato textarea::placeholder {
+  color: #8AA0BC;
+}
+
+.contato-status {
+  font-size: 0.85rem;
+  color: #A9E4BC;
+}
+
+.rodape-links li {
+  margin-bottom: 0.5rem;
+}
+
+.rodape-links a:hover {
+  text-decoration: underline;
+}
+
+.rodape-base {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+}
+
+.rodape-base,
+.rodape-base p {
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.rodape-legal {
+  margin-top: 0.4rem;
+  color: #8AA0BC;
+}
+
+/* ---------- BARRA DE CTA FIXA (modo QR Code, somente celular) ----------
+   Mantém o botão "Quero Visitar" sempre visível na tela, mesmo que o
+   visitante role a página para baixo — importante porque ele chegou aqui
+   direto da placa física, com intenção alta de agendar uma visita. */
+.barra-cta-fixa {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--branco);
+  border-top: 1px solid var(--cinza-borda);
+  box-shadow: 0 -6px 18px rgba(15, 44, 76, 0.14);
+  padding: 0.75rem 1rem;
+}
+
+.barra-cta-texto {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.barra-cta-texto strong {
+  font-size: 0.85rem;
+  color: var(--azul-marinho);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barra-cta-texto span {
+  font-size: 0.78rem;
+  color: var(--texto-secundario);
+}
+
+.barra-cta-fixa .btn {
+  flex-shrink: 0;
+  padding: 0.65rem 1.1rem;
+}
+
+/* Dá espaço no final da página para o conteúdo não ficar escondido atrás da barra fixa */
+@media (max-width: 767px) {
+  body.tem-barra-cta-fixa {
+    padding-bottom: 78px;
+  }
+}
+
+/* No desktop o cabeçalho já tem um CTA de WhatsApp sempre visível, então a barra fixa é redundante */
+@media (min-width: 768px) {
+  .barra-cta-fixa {
+    display: none;
+  }
+}
+
+/* ========================================================================
+   9. MEDIA QUERIES — A partir daqui, ajustes para telas maiores (tablet/desktop).
+   O layout "base" acima já é o layout de celular (mobile-first).
+   ========================================================================= */
+
+/* Tablets pequenos: formulário de filtro e ficha técnica ganham mais respiro */
+@media (min-width: 640px) {
+  .form-filtro {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .campo-filtro {
+    flex: 1 1 160px;
+  }
+
+  .form-filtro .btn {
+    flex: 1 1 100%;
+  }
+
+  .aviso-qrcode {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .aviso-qrcode-textos {
+    flex: 1;
+  }
+}
+
+/* Tablets / desktops pequenos */
+@media (min-width: 768px) {
+  .cabecalho-conteudo {
+    height: 80px;
+  }
+
+  .botao-menu {
+    display: none;
+  }
+
+  .menu-principal {
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+    padding: 0;
+    border: none;
+    background: transparent;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    visibility: visible;
+    width: auto;
+  }
+
+  .menu-principal ul {
+    flex-direction: row;
+    gap: 1.75rem;
+  }
+
+  .menu-principal ul a {
+    padding: 0;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitulo {
+    font-size: 1.1rem;
+  }
+
+  .form-filtro {
+    max-width: 760px;
+    flex-direction: row;
+  }
+
+  .form-filtro .btn {
+    flex: 0 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .grid-imoveis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-vantagens {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-passos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .rodape-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* Desktops grandes */
+@media (min-width: 1100px) {
+  .grid-imoveis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .secao > .container > h2 {
+    font-size: 2rem;
+  }
+}
